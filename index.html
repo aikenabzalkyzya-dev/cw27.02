@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spells</title>
+
+    <style>
+        body {
+            background-color: rgb(14, 14, 59);
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .top {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        input,
+        select {
+            height: 35px;
+            border-radius: 10px;
+            padding: 0 15px;
+            outline: none;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+        <input type="text" placeholder="Search spell">
+        <select>
+            <option value="all">All</option>
+            <option value="transparent">Transparent</option>
+            <option value="red">Red</option>
+            <option value="iceblue">Iceblue</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="gold">Gold</option>
+        </select>
+    </div>
+
+    <div class="container"></div>
+
+    <script>
+        const container = document.querySelector(".container");
+        const input = document.querySelector("input");
+        const select = document.querySelector("select");
+
+        let spells = [];
+
+        async function loadData() {
+            const res = await fetch("https://wizard-world-api.herokuapp.com/Spells");
+            spells = await res.json();
+            render(spells);
+        }
+
+        function render(data) {
+            container.innerHTML = "";
+            data.forEach(spell => {
+                const card = document.createElement("div");
+                card.classList.add("card");
+                card.innerHTML = `
+            <h2>${spell.name}</h2>
+            <p><b>Incantation:</b> ${spell.incantation}</p>
+            <p><b>Type:</b> ${spell.type}</p>
+            <p><b>Light:</b> ${spell.light}</p>
+            <p><b>Effect:</b> ${spell.effect}</p>
+        `;
+                container.appendChild(card);
+            });
+        }
+
+        loadData();
+    </script>
+
+</body>
+
+</html>
